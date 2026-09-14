@@ -5,7 +5,7 @@ from app.services.bias_detection import redact_pii, check_group_parity
 def test_skill_matching_finds_exact_and_missing_skills():
     agent = ResumeScreeningAgent()
     matched, missing = agent._match_skills(
-        "5 years of Python and FastAPI experience, plus Docker.",
+        "5 years of Python and FastAPI /Django experience, plus Docker.",
         ["python", "fastapi", "kubernetes"],
     )
     assert matched == ["python", "fastapi"]
