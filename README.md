@@ -4,11 +4,6 @@ An autonomous, multi-agent recruitment platform that automates the full hiring
 pipeline — from resume screening to hiring decisions — using coordinated LLM
 agents, RAG-style semantic search, and bias-aware scoring.
 
-> Built as a portfolio project using the same stack as the author's other
-> GenAI projects (LangChain/LangGraph, FAISS, Hugging Face embeddings,
-> Gemini API, MCP), applied to a recruiting domain and served through
-> FastAPI.
----
 
 ## Why this exists
 
@@ -182,11 +177,6 @@ around it:
    field in the pipeline response), so recommendations are auditable after
    the fact.
 
-This is a portfolio-grade implementation of the *pattern*, not a certified
-EEOC-compliant system — see `app/services/bias_detection.py` for what's
-implemented vs. what a production system would need (legal review, audited
-fairness metrics, human-in-the-loop sign-off).
-
 ---
 
 ## What's implemented vs. stubbed
@@ -194,10 +184,10 @@ fairness metrics, human-in-the-loop sign-off).
 To keep this runnable without external accounts, external integrations are
 behind clean interfaces with mock implementations by default:
 
-- ✅ **Real logic:** resume parsing, embedding similarity, FAISS indexing +
+-  **Real logic:** resume parsing, embedding similarity, FAISS indexing +
   semantic search, skill matching, bias-flagging, weighted decision
   aggregation, LangGraph orchestration state machine, MCP tool server
-- 🔌 **Mockable (swap in real credentials):** calendar (Google Calendar),
+-  **Mockable (swap in real credentials):** calendar (Google Calendar),
   email (SMTP/SendGrid), Gemini calls (`GEMINI_API_KEY`)
 
 Swapping a mock for the real thing is a one-file change in `app/services/`.
